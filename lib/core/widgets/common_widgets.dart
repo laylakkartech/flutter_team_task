@@ -1,28 +1,6 @@
 import 'package:byte_boutique/core/utils/app_colors.dart';
-import 'package:byte_boutique/core/utils/app_size.dart';
 import 'package:flutter/material.dart';
-
-class PageWidth extends StatelessWidget {
-  final Widget child;
-  final double maxWidth;
-
-  const PageWidth({
-    super.key,
-    required this.child,
-    this.maxWidth = AppSize.maxContentWidth,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Align(
-      alignment: Alignment.topCenter,
-      child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: maxWidth),
-        child: child,
-      ),
-    );
-  }
-}
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CircleButton extends StatelessWidget {
   final IconData icon;
@@ -30,6 +8,7 @@ class CircleButton extends StatelessWidget {
   final Color color;
   final Color iconColor;
   final bool showDot;
+  final double size;
 
   const CircleButton({
     super.key,
@@ -38,27 +17,33 @@ class CircleButton extends StatelessWidget {
     this.color = AppColors.white,
     this.iconColor = AppColors.darkGrey,
     this.showDot = false,
+    this.size = 44,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        Material(
-          color: color,
-          shape: const CircleBorder(),
-          child: IconButton(
-            icon: Icon(icon, size: 22, color: iconColor),
-            onPressed: onTap,
+    return SizedBox.square(
+      dimension: size.w,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          Material(
+            color: color,
+            shape: const CircleBorder(),
+            child: IconButton(
+              padding: EdgeInsets.zero,
+              icon: Icon(icon, size: 22.r, color: iconColor),
+              onPressed: onTap,
+            ),
           ),
-        ),
-        if (showDot)
-          const Positioned(
-            top: 4,
-            right: 6,
-            child: CircleAvatar(radius: 4, backgroundColor: AppColors.red),
-          ),
-      ],
+                   if (showDot)
+            Positioned(
+              top: 5.r,
+              right: 9.r,
+              child: CircleAvatar(radius: 4.r, backgroundColor: AppColors.red),
+            ),
+        ],
+      ),
     );
   }
 }
@@ -73,7 +58,7 @@ class AppImage extends StatelessWidget {
     return Image.asset(
       path,
       fit: BoxFit.contain,
-      errorBuilder: (_, __, ___) => const Center(
+      errorBuilder: (_, _, _) => const Center(
         child: Icon(Icons.image_outlined, color: AppColors.blueGrey),
       ),
     );

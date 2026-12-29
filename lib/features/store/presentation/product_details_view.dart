@@ -1,10 +1,12 @@
 import 'package:byte_boutique/core/utils/app_colors.dart';
 import 'package:byte_boutique/core/utils/app_size.dart';
 import 'package:byte_boutique/core/utils/text_styles.dart';
+import 'package:byte_boutique/core/widgets/app_button.dart';
 import 'package:byte_boutique/core/widgets/common_widgets.dart';
 import 'package:byte_boutique/features/store/data/dummy_products.dart';
 import 'package:byte_boutique/features/store/data/product_model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ProductDetailsView extends StatefulWidget {
   const ProductDetailsView({super.key});
@@ -30,41 +32,35 @@ class _ProductDetailsViewState extends State<ProductDetailsView> {
     final product = _product;
     return Scaffold(
       body: SafeArea(
-        child: PageWidth(
-          maxWidth: 600,
-          child: Column(
-            children: [
-              Expanded(
-                child: ListView(
-                  padding: const EdgeInsets.all(AppSize.paddingHorizontal),
-                  children: [
-                    _buildHeader(),
-                    const SizedBox(height: 24),
-                    Text(
-                      product.title,
-                      style: TextStyles.bold32.copyWith(fontSize: 26),
-                    ),
-                    const SizedBox(height: 8),
-                    const Text(
-                      "Men's T-shirt",
-                      style: TextStyles.semiBold16,
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      '\$${product.price.toStringAsFixed(2)}',
-                      style: TextStyles.semiBold24,
-                    ),
-                    _buildMainImage(),
-                    const SizedBox(height: 24),
-                    _buildThumbnails(),
-                    const SizedBox(height: 32),
-                    _buildDescription(),
-                  ],
-                ),
+        child: Column(
+          children: [
+            Expanded(
+              child: ListView(
+                padding: EdgeInsets.all(AppSize.paddingHorizontal.w),
+                children: [
+                  _buildHeader(),
+                  SizedBox(height: 24.h),
+                  Text(
+                    product.title,
+                    style: TextStyles.bold32.copyWith(fontSize: 26.sp),
+                  ),
+                  SizedBox(height: 8.h),
+                  Text("Men's T-shirt", style: TextStyles.semiBold16),
+                  SizedBox(height: 8.h),
+                  Text(
+                    '\$${product.price.toStringAsFixed(2)}',
+                    style: TextStyles.semiBold24,
+                  ),
+                  _buildMainImage(),
+                  SizedBox(height: 24.h),
+                  _buildThumbnails(),
+                  SizedBox(height: 32.h),
+                  _buildDescription(),
+                ],
               ),
-              _buildActions(),
-            ],
-          ),
+            ),
+            _buildActions(),
+          ],
         ),
       ),
     );
@@ -78,10 +74,7 @@ class _ProductDetailsViewState extends State<ProductDetailsView> {
           icon: Icons.chevron_left,
           onTap: () => Navigator.maybePop(context),
         ),
-        const Text(
-          'T-shirt Shop',
-          style: TextStyles.medium16,
-        ),
+        Text('T-shirt Shop', style: TextStyles.medium16),
         CircleButton(
           icon: Icons.shopping_bag_outlined,
           showDot: true,
@@ -98,7 +91,7 @@ class _ProductDetailsViewState extends State<ProductDetailsView> {
         children: [
           const Positioned.fill(child: CustomPaint(painter: _CurvePainter())),
           Positioned.fill(
-            bottom: 28,
+            bottom: 28.h,
             child: AppImage(
               _selected == null ? designMainImage : galleryImages[_selected!],
             ),
@@ -118,15 +111,15 @@ class _ProductDetailsViewState extends State<ProductDetailsView> {
     Widget arrow(IconData icon, int step) {
       return InkWell(
         onTap: () => _select((_selected ?? 0) + step),
-        child: Icon(icon, size: 18, color: AppColors.white),
+        child: Icon(icon, size: 18.r, color: AppColors.white),
       );
     }
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 4),
+      padding: EdgeInsets.symmetric(horizontal: 4.w),
       decoration: BoxDecoration(
         color: AppColors.blueGrey,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(12.r),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -137,19 +130,19 @@ class _ProductDetailsViewState extends State<ProductDetailsView> {
 
   Widget _buildThumbnails() {
     return SizedBox(
-      height: 56,
+      height: 56.h,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: galleryImages.length,
-        separatorBuilder: (_, __) => const SizedBox(width: AppSize.gap),
+        separatorBuilder: (_, _) => SizedBox(width: AppSize.gap.w),
         itemBuilder: (_, index) => GestureDetector(
           onTap: () => _select(index),
           child: Container(
-            width: 56,
-            padding: const EdgeInsets.all(8),
+            width: 56.w,
+            padding: EdgeInsets.all(8.r),
             decoration: BoxDecoration(
               color: AppColors.white,
-              borderRadius: BorderRadius.circular(AppSize.radius),
+              borderRadius: BorderRadius.circular(AppSize.radius.r),
             ),
             child: AppImage(galleryImages[index]),
           ),
@@ -167,9 +160,9 @@ class _ProductDetailsViewState extends State<ProductDetailsView> {
           maxLines: _expanded ? null : 4,
           overflow: _expanded ? TextOverflow.visible : TextOverflow.ellipsis,
           style: TextStyles.regular12
-              .copyWith(fontSize: 14, height: 1.7),
+              .copyWith(fontSize: 14.sp, height: 1.7),
         ),
-        const SizedBox(height: 8),
+        SizedBox(height: 8.h),
         Align(
           alignment: Alignment.centerRight,
           child: GestureDetector(
@@ -186,27 +179,29 @@ class _ProductDetailsViewState extends State<ProductDetailsView> {
 
   Widget _buildActions() {
     return Padding(
-      padding: const EdgeInsets.all(AppSize.paddingHorizontal),
+      padding: EdgeInsets.all(AppSize.paddingHorizontal.w),
       child: Row(
         children: [
           CircleButton(
             icon: _isFavorite ? Icons.favorite : Icons.favorite_border,
             iconColor: _isFavorite ? AppColors.red : AppColors.darkGrey,
+            size: 52,
             onTap: () => setState(() => _isFavorite = !_isFavorite),
           ),
-          const SizedBox(width: 40),
+          SizedBox(width: 40.w),
           Expanded(
-            child: FilledButton.icon(
+            child: AppButton(
+              text: 'Add To Cart',
               onPressed: () {},
-              style: FilledButton.styleFrom(
-                backgroundColor: AppColors.primary,
-                minimumSize: const Size.fromHeight(50),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
-                ),
+              backgroundColor: AppColors.primary,
+              textStyle: TextStyles.medium14,
+              borderRadius: 14.r,
+              iconSpacing: 14.w,
+              icon: Icon(
+                Icons.shopping_bag_outlined,
+                size: 20.r,
+                color: AppColors.white,
               ),
-              icon: const Icon(Icons.shopping_bag_outlined, size: 20),
-              label: const Text('Add To Cart', style: TextStyles.medium14),
             ),
           ),
         ],

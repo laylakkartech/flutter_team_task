@@ -3,6 +3,7 @@ import 'package:byte_boutique/core/utils/app_images.dart';
 import 'package:byte_boutique/core/utils/app_size.dart';
 import 'package:byte_boutique/core/widgets/common_widgets.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SummerBanner extends StatelessWidget {
   const SummerBanner({super.key});
@@ -14,7 +15,7 @@ class SummerBanner extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: AppColors.white,
-          borderRadius: BorderRadius.circular(AppSize.radius),
+          borderRadius: BorderRadius.circular(AppSize.radius.r),
         ),
         child: Stack(
           children: [

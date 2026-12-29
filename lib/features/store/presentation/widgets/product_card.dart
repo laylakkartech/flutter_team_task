@@ -4,6 +4,7 @@ import 'package:byte_boutique/core/utils/text_styles.dart';
 import 'package:byte_boutique/core/widgets/common_widgets.dart';
 import 'package:byte_boutique/features/store/data/product_model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ProductCard extends StatelessWidget {
   final ProductModel product;
@@ -29,7 +30,7 @@ class ProductCard extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           color: AppColors.white,
-          borderRadius: BorderRadius.circular(AppSize.radius),
+          borderRadius: BorderRadius.circular(AppSize.radius.r),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -39,18 +40,18 @@ class ProductCard extends StatelessWidget {
                 children: [
                   Positioned.fill(
                     child: Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
+                      padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 8.h),
                       child: AppImage(product.image),
                     ),
                   ),
                   Positioned(
-                    top: 4,
-                    left: 4,
+                    top: 4.h,
+                    left: 4.w,
                     child: IconButton(
                       onPressed: onFavorite,
                       icon: Icon(
                         isFavorite ? Icons.favorite : Icons.favorite_border,
-                        size: 16,
+                        size: 16.r,
                         color: isFavorite ? AppColors.red : AppColors.darkGrey,
                       ),
                     ),
@@ -58,15 +59,12 @@ class ProductCard extends StatelessWidget {
                 ],
               ),
             ),
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 12),
-              child: Text(
-                'BEST SELLER',
-                style: TextStyles.medium12Primary,
-              ),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 12.w),
+              child: Text('BEST SELLER', style: TextStyles.medium12Primary),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(12, 4, 12, 0),
+              padding: EdgeInsets.fromLTRB(12.w, 4.h, 12.w, 0),
               child: Text(
                 product.title,
                 maxLines: 1,
@@ -79,7 +77,7 @@ class ProductCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 0, 8, 10),
+                    padding: EdgeInsets.fromLTRB(12.w, 0, 8.w, 10.h),
                     child: Text(
                       '\$${product.price.toStringAsFixed(2)}',
                       style: TextStyles.medium14Grey
@@ -90,15 +88,15 @@ class ProductCard extends StatelessWidget {
                 InkWell(
                   onTap: onAdd,
                   child: Container(
-                    width: 34,
-                    height: 35.5,
-                    decoration: const BoxDecoration(
+                    width: 34.w,
+                    height: 35.5.h,
+                    decoration: BoxDecoration(
                       color: AppColors.primary,
                       borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(AppSize.radius),
+                        topLeft: Radius.circular(AppSize.radius.r),
                       ),
                     ),
-                    child: const Icon(Icons.add, color: AppColors.white),
+                    child: Icon(Icons.add, size: 22.r, color: AppColors.white),
                   ),
                 ),
               ],

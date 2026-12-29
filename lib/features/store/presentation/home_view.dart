@@ -8,6 +8,7 @@ import 'package:byte_boutique/features/store/data/product_model.dart';
 import 'package:byte_boutique/features/store/presentation/widgets/product_card.dart';
 import 'package:byte_boutique/features/store/presentation/widgets/summer_banner.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HomeView extends StatefulWidget {
   const HomeView({super.key});
@@ -26,39 +27,32 @@ class _HomeViewState extends State<HomeView> {
       : dummyProducts.where((p) => p.category == _category).toList();
 
   void _openDetails(ProductModel product) {
-    Navigator.pushNamed(
-      context,
-      Routes.productDetails,
-      arguments: product,
-    );
+    Navigator.pushNamed(context, Routes.productDetails, arguments: product);
   }
 
   @override
   Widget build(BuildContext context) {
-    return PageWidth(
-          child: ListView(
-            padding: const EdgeInsets.all(AppSize.paddingHorizontal),
-            children: [
-              _buildHeader(),
-              const SizedBox(height: 20),
-              _buildSearch(),
-              const SizedBox(height: 20),
-              const Text(
-                'Select Category',
-                style: TextStyles.medium16,
-              ),
-              const SizedBox(height: AppSize.gap),
-              _buildCategories(),
-              const SizedBox(height: AppSize.gap),
-              _buildSectionHeader('Popular T-shirt'),
-              const SizedBox(height: AppSize.gap),
-              _buildProducts(),
-              const SizedBox(height: AppSize.gap),
-              _buildSectionHeader('New Arrivals'),
-              const SizedBox(height: AppSize.gap),
-              const SummerBanner(),
-            ],
-          ),
+    final gap = SizedBox(height: AppSize.gap.h);
+
+    return ListView(
+      padding: EdgeInsets.all(AppSize.paddingHorizontal.w),
+      children: [
+        _buildHeader(),
+        SizedBox(height: 20.h),
+        _buildSearch(),
+        SizedBox(height: 20.h),
+        Text('Select Category', style: TextStyles.medium16),
+        gap,
+        _buildCategories(),
+        gap,
+        _buildSectionHeader('Popular T-shirt'),
+        gap,
+        _buildProducts(),
+        gap,
+        _buildSectionHeader('New Arrivals'),
+        gap,
+        const SummerBanner(),
+      ],
     );
   }
 
@@ -66,11 +60,8 @@ class _HomeViewState extends State<HomeView> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        IconButton(icon: const Icon(Icons.sort), onPressed: () {}),
-        const Text(
-          'Explore',
-          style: TextStyles.bold32,
-        ),
+        IconButton(icon: Icon(Icons.sort, size: 24.r), onPressed: () {}),
+        Text('Explore', style: TextStyles.bold32),
         CircleButton(
           icon: Icons.shopping_bag_outlined,
           showDot: true,
@@ -85,34 +76,31 @@ class _HomeViewState extends State<HomeView> {
       children: [
         Expanded(
           child: SizedBox(
-            height: 52,
+            height: 52.h,
             child: TextField(
-            decoration: InputDecoration(
-              contentPadding: const EdgeInsets.symmetric(vertical: 16),
-              hintText: 'Looking for ......',
-              hintStyle: TextStyles.regular12,
-              prefixIcon: const Icon(Icons.search, size: 20),
-              filled: true,
-              fillColor: AppColors.white,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14),
-                borderSide: BorderSide.none,
+              style: TextStyles.regular12,
+              decoration: InputDecoration(
+                contentPadding: EdgeInsets.symmetric(vertical: 16.h),
+                hintText: 'Looking for ......',
+                hintStyle: TextStyles.regular12,
+                prefixIcon: Icon(Icons.search, size: 20.r),
+                filled: true,
+                fillColor: AppColors.white,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14.r),
+                  borderSide: BorderSide.none,
+                ),
               ),
             ),
           ),
-          ),
         ),
-        const SizedBox(width: 14),
-        SizedBox.square(
-          dimension: 52,
-          child: FittedBox(
-            child: CircleButton(
-              icon: Icons.tune,
-              color: AppColors.primary,
-              iconColor: AppColors.white,
-              onTap: () {},
-            ),
-          ),
+        SizedBox(width: 14.w),
+        CircleButton(
+          icon: Icons.tune,
+          size: 52,
+          color: AppColors.primary,
+          iconColor: AppColors.white,
+          onTap: () {},
         ),
       ],
     );
@@ -120,23 +108,23 @@ class _HomeViewState extends State<HomeView> {
 
   Widget _buildCategories() {
     return SizedBox(
-      height: 40,
+      height: 40.h,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         clipBehavior: Clip.none,
         itemCount: _categories.length,
-        separatorBuilder: (_, __) => const SizedBox(width: AppSize.gap),
+        separatorBuilder: (_, _) => SizedBox(width: AppSize.gap.w),
         itemBuilder: (_, index) {
           final name = _categories[index];
           final selected = name == _category;
           return GestureDetector(
             onTap: () => setState(() => _category = selected ? null : name),
             child: Container(
-              width: 108,
+              width: 108.w,
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: selected ? AppColors.primary : AppColors.white,
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(8.r),
                 boxShadow: const [
                   BoxShadow(
                     color: AppColors.categoryShadow,
@@ -165,10 +153,7 @@ class _HomeViewState extends State<HomeView> {
         Text(title, style: TextStyles.medium16),
         GestureDetector(
           onTap: () {},
-          child: const Text(
-            'See all',
-            style: TextStyles.medium12Primary,
-          ),
+          child: Text('See all', style: TextStyles.medium12Primary),
         ),
       ],
     );
@@ -181,11 +166,11 @@ class _HomeViewState extends State<HomeView> {
       padding: EdgeInsets.zero,
       physics: const NeverScrollableScrollPhysics(),
       itemCount: products.length,
-      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-        maxCrossAxisExtent: AppSize.cardMaxWidth,
-        mainAxisExtent: AppSize.cardHeight,
-        crossAxisSpacing: AppSize.cardGap,
-        mainAxisSpacing: AppSize.gap,
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        mainAxisExtent: AppSize.cardHeight.h,
+        crossAxisSpacing: AppSize.cardGap.w,
+        mainAxisSpacing: AppSize.gap.h,
       ),
       itemBuilder: (_, index) {
         final product = products[index];
