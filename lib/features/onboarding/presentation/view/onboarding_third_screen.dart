@@ -1,4 +1,5 @@
 import 'package:byte_boutique/core/layout/responsive_utils.dart';
+import 'package:byte_boutique/core/routes/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -61,7 +62,11 @@ class OnboardingThirdScreen extends StatelessWidget {
       ),
 
       buttonText: 'Next',
-      onPressed: onNext ?? () {},
+      onPressed:
+          onNext ??
+          () {
+            Navigator.pushReplacementNamed(context, Routes.signIn);
+          },
     );
   }
 }

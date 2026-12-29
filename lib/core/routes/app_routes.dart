@@ -1,3 +1,5 @@
+import 'package:byte_boutique/features/auth/presentation/view/register_screen.dart';
+import 'package:byte_boutique/features/auth/presentation/view/sign_in_screen.dart';
 import 'package:byte_boutique/features/onboarding/presentation/view/onboarding_second_screen.dart';
 import 'package:byte_boutique/features/onboarding/presentation/view/onboarding_third_screen.dart';
 import 'package:byte_boutique/features/onboarding/presentation/view/welcome_screen.dart';
@@ -19,9 +21,8 @@ class AppRoutes {
     Routes.onboardingThird: (context) => const OnboardingThirdScreen(),
 
     // Authentication
-    // Routes.signIn: (context) => const SignInView(),
-    // Routes.register: (context) => const RegisterView(),
-    // Routes.recoveryPassword: (context) => const RecoveryPasswordView(),
+    Routes.signIn: (context) => const SignInScreen(),
+    Routes.register: (context) => const RegisterScreen(),
 
     // Main
     // Routes.home: (context) => const HomeView(),
