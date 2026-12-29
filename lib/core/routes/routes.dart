@@ -3,6 +3,8 @@ class Routes {
 
   // Onboarding
   static const String onboarding = '/onboarding';
+  static const String onboardingSecond = '/onboarding-second';
+  static const String onboardingThird = '/onboarding-third';
 
   // Authentication
   static const String signIn = '/sign-in';

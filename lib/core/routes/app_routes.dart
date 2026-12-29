@@ -1,3 +1,6 @@
+import 'package:byte_boutique/features/onboarding/presentation/view/onboarding_second_screen.dart';
+import 'package:byte_boutique/features/onboarding/presentation/view/onboarding_third_screen.dart';
+import 'package:byte_boutique/features/onboarding/presentation/view/welcome_screen.dart';
 import 'package:flutter/material.dart';
 
 import 'routes.dart';
@@ -11,7 +14,9 @@ class AppRoutes {
 
   static final Map<String, WidgetBuilder> routes = {
     // Onboarding
-    // Routes.onboarding: (context) => const OnboardingView(),
+    Routes.onboarding: (context) => const WelcomeScreen(),
+    Routes.onboardingSecond: (context) => const OnboardingSecondScreen(),
+    Routes.onboardingThird: (context) => const OnboardingThirdScreen(),
 
     // Authentication
     // Routes.signIn: (context) => const SignInView(),
