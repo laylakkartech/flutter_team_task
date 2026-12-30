@@ -2,29 +2,47 @@ import 'package:byte_boutique/core/routes/routes.dart';
 import 'package:byte_boutique/core/utils/app_colors.dart';
 import 'package:byte_boutique/core/utils/app_size.dart';
 import 'package:byte_boutique/core/utils/text_styles.dart';
+import 'package:byte_boutique/core/widgets/app_empty_state.dart';
+import 'package:byte_boutique/core/widgets/app_loading.dart';
 import 'package:byte_boutique/core/widgets/common_widgets.dart';
-import 'package:byte_boutique/features/store/data/dummy_products.dart';
-import 'package:byte_boutique/features/store/data/product_model.dart';
-import 'package:byte_boutique/features/store/presentation/widgets/product_card.dart';
-import 'package:byte_boutique/features/store/presentation/widgets/summer_banner.dart';
+import 'package:byte_boutique/features/home/presentation/widgets/product_card.dart';
+import 'package:byte_boutique/features/home/presentation/widgets/summer_banner.dart';
+import 'package:byte_boutique/features/products/data/models/product_model.dart';
+import 'package:byte_boutique/features/products/data/repo/products_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:byte_boutique/core/utils/app_images.dart';
 
 class HomeView extends StatefulWidget {
-  const HomeView({super.key});
+  final ProductsRepo productsRepo;
+
+  const HomeView({super.key, required this.productsRepo});
 
   @override
   State<HomeView> createState() => _HomeViewState();
 }
 
 class _HomeViewState extends State<HomeView> {
-  static const _categories = ['man', 'woman', 'child'];
+  static const _categories = {
+    'man': "men's clothing",
+    'woman': "women's clothing",
+    'child': 'kids',
+  };
   String? _category;
   final Set<int> _favorites = {2};
+  late Future<List<ProductModel>> _productsFuture;
 
-  List<ProductModel> get _products => _category == null
-      ? dummyProducts
-      : dummyProducts.where((p) => p.category == _category).toList();
+  @override
+  void initState() {
+    super.initState();
+    _productsFuture = widget.productsRepo.getProducts();
+  }
+
+  void _retry() {
+    setState(() {
+      _productsFuture = widget.productsRepo.getProducts();
+    });
+  }
 
   void _openDetails(ProductModel product) {
     Navigator.pushNamed(context, Routes.productDetails, arguments: product);
@@ -59,14 +77,23 @@ class _HomeViewState extends State<HomeView> {
   Widget _buildHeader() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        IconButton(icon: Icon(Icons.sort, size: 24.r), onPressed: () {}),
-        Text('Explore', style: TextStyles.bold32),
-        CircleButton(
-          icon: Icons.shopping_bag_outlined,
-          showDot: true,
-          onTap: () {},
+            children: [
+        IconButton(
+          icon: const AppIcon(AppImages.menuIcon),
+          onPressed: () {},
         ),
+        Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Text('Explore', style: TextStyles.bold32),
+            Positioned(
+              top: 0,
+              left: -14.w,
+              child: const AppIcon(AppImages.exploreLines, size: 18),
+            ),
+          ],
+        ),
+        CircleButton(icon: AppImages.bagIcon, showDot: true, onTap: () {}),
       ],
     );
   }
@@ -83,8 +110,10 @@ class _HomeViewState extends State<HomeView> {
                 contentPadding: EdgeInsets.symmetric(vertical: 16.h),
                 hintText: 'Looking for ......',
                 hintStyle: TextStyles.regular12,
-                prefixIcon: Icon(Icons.search, size: 20.r),
-                filled: true,
+                prefixIcon: Padding(
+                  padding: EdgeInsets.all(14.r),
+                  child: const AppIcon(AppImages.searchIcon, size: 20),
+                ),                filled: true,
                 fillColor: AppColors.white,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(14.r),
@@ -96,8 +125,7 @@ class _HomeViewState extends State<HomeView> {
         ),
         SizedBox(width: 14.w),
         CircleButton(
-          icon: Icons.tune,
-          size: 52,
+          icon: AppImages.filterIcon,          size: 52,
           color: AppColors.primary,
           iconColor: AppColors.white,
           onTap: () {},
@@ -107,15 +135,17 @@ class _HomeViewState extends State<HomeView> {
   }
 
   Widget _buildCategories() {
+    final names = _categories.keys.toList();
+
     return SizedBox(
       height: 40.h,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         clipBehavior: Clip.none,
-        itemCount: _categories.length,
+        itemCount: names.length,
         separatorBuilder: (_, _) => SizedBox(width: AppSize.gap.w),
         itemBuilder: (_, index) {
-          final name = _categories[index];
+          final name = names[index];
           final selected = name == _category;
           return GestureDetector(
             onTap: () => setState(() => _category = selected ? null : name),
@@ -160,7 +190,32 @@ class _HomeViewState extends State<HomeView> {
   }
 
   Widget _buildProducts() {
-    final products = _products;
+    return FutureBuilder<List<ProductModel>>(
+      future: _productsFuture,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState != ConnectionState.done) {
+          return SizedBox(height: AppSize.cardHeight.h, child: const AppLoading());
+        }
+        if (snapshot.hasError) {
+          return AppEmptyState(
+            message: snapshot.error.toString(),
+            onRetry: _retry,
+          );
+        }
+        final products = snapshot.data!
+            .where((p) =>
+                _category == null || p.category == _categories[_category])
+            .take(2)
+            .toList();
+        if (products.isEmpty) {
+          return const AppEmptyState(message: 'No products found');
+        }
+        return _buildGrid(products);
+      },
+    );
+  }
+
+  Widget _buildGrid(List<ProductModel> products) {
     return GridView.builder(
       shrinkWrap: true,
       padding: EdgeInsets.zero,

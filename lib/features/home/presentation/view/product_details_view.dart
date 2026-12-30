@@ -1,10 +1,10 @@
 import 'package:byte_boutique/core/utils/app_colors.dart';
+import 'package:byte_boutique/core/utils/app_images.dart';
 import 'package:byte_boutique/core/utils/app_size.dart';
 import 'package:byte_boutique/core/utils/text_styles.dart';
 import 'package:byte_boutique/core/widgets/app_button.dart';
 import 'package:byte_boutique/core/widgets/common_widgets.dart';
-import 'package:byte_boutique/features/store/data/dummy_products.dart';
-import 'package:byte_boutique/features/store/data/product_model.dart';
+import 'package:byte_boutique/features/products/data/models/product_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -16,16 +16,12 @@ class ProductDetailsView extends StatefulWidget {
 }
 
 class _ProductDetailsViewState extends State<ProductDetailsView> {
-  int? _selected;
+  static const _thumbnailCount = 5;
   bool _expanded = false;
   bool _isFavorite = false;
 
   ProductModel get _product =>
       ModalRoute.of(context)!.settings.arguments as ProductModel;
-
-  void _select(int index) {
-    setState(() => _selected = index % galleryImages.length);
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,10 +38,12 @@ class _ProductDetailsViewState extends State<ProductDetailsView> {
                   SizedBox(height: 24.h),
                   Text(
                     product.title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyles.bold32.copyWith(fontSize: 26.sp),
                   ),
                   SizedBox(height: 8.h),
-                  Text("Men's T-shirt", style: TextStyles.semiBold16),
+                  Text(product.category, style: TextStyles.semiBold16),
                   SizedBox(height: 8.h),
                   Text(
                     '\$${product.price.toStringAsFixed(2)}',
@@ -71,12 +69,12 @@ class _ProductDetailsViewState extends State<ProductDetailsView> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         CircleButton(
-          icon: Icons.chevron_left,
+         icon: AppImages.arrowBackIosIcon,
           onTap: () => Navigator.maybePop(context),
         ),
         Text('T-shirt Shop', style: TextStyles.medium16),
         CircleButton(
-          icon: Icons.shopping_bag_outlined,
+        icon: AppImages.bagIcon,
           showDot: true,
           onTap: () {},
         ),
@@ -90,12 +88,7 @@ class _ProductDetailsViewState extends State<ProductDetailsView> {
       child: Stack(
         children: [
           const Positioned.fill(child: CustomPaint(painter: _CurvePainter())),
-          Positioned.fill(
-            bottom: 28.h,
-            child: AppImage(
-              _selected == null ? designMainImage : galleryImages[_selected!],
-            ),
-          ),
+          Positioned.fill(bottom: 28.h, child: AppImage(_product.image)),
           Positioned(
             bottom: 0,
             left: 0,
@@ -108,9 +101,9 @@ class _ProductDetailsViewState extends State<ProductDetailsView> {
   }
 
   Widget _buildArrows() {
-    Widget arrow(IconData icon, int step) {
+    Widget arrow(IconData icon) {
       return InkWell(
-        onTap: () => _select((_selected ?? 0) + step),
+        onTap: () {},
         child: Icon(icon, size: 18.r, color: AppColors.white),
       );
     }
@@ -123,7 +116,7 @@ class _ProductDetailsViewState extends State<ProductDetailsView> {
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
-        children: [arrow(Icons.chevron_left, -1), arrow(Icons.chevron_right, 1)],
+        children: [arrow(Icons.chevron_left), arrow(Icons.chevron_right)],
       ),
     );
   }
@@ -133,19 +126,16 @@ class _ProductDetailsViewState extends State<ProductDetailsView> {
       height: 56.h,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        itemCount: galleryImages.length,
+        itemCount: _thumbnailCount,
         separatorBuilder: (_, _) => SizedBox(width: AppSize.gap.w),
-        itemBuilder: (_, index) => GestureDetector(
-          onTap: () => _select(index),
-          child: Container(
-            width: 56.w,
-            padding: EdgeInsets.all(8.r),
-            decoration: BoxDecoration(
-              color: AppColors.white,
-              borderRadius: BorderRadius.circular(AppSize.radius.r),
-            ),
-            child: AppImage(galleryImages[index]),
+        itemBuilder: (_, _) => Container(
+          width: 56.w,
+          padding: EdgeInsets.all(8.r),
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(AppSize.radius.r),
           ),
+          child: AppImage(_product.image),
         ),
       ),
     );
@@ -159,8 +149,7 @@ class _ProductDetailsViewState extends State<ProductDetailsView> {
           _product.description,
           maxLines: _expanded ? null : 4,
           overflow: _expanded ? TextOverflow.visible : TextOverflow.ellipsis,
-          style: TextStyles.regular12
-              .copyWith(fontSize: 14.sp, height: 1.7),
+          style: TextStyles.regular12.copyWith(fontSize: 14.sp, height: 1.7),
         ),
         SizedBox(height: 8.h),
         Align(
@@ -183,7 +172,7 @@ class _ProductDetailsViewState extends State<ProductDetailsView> {
       child: Row(
         children: [
           CircleButton(
-            icon: _isFavorite ? Icons.favorite : Icons.favorite_border,
+            icon: AppImages.heartIcon,
             iconColor: _isFavorite ? AppColors.red : AppColors.darkGrey,
             size: 52,
             onTap: () => setState(() => _isFavorite = !_isFavorite),
@@ -197,11 +186,9 @@ class _ProductDetailsViewState extends State<ProductDetailsView> {
               textStyle: TextStyles.medium14,
               borderRadius: 14.r,
               iconSpacing: 14.w,
-              icon: Icon(
-                Icons.shopping_bag_outlined,
-                size: 20.r,
-                color: AppColors.white,
-              ),
+             icon: const AppIcon(AppImages.bagIcon,
+              size: 20, color: AppColors.white),
+
             ),
           ),
         ],
