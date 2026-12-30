@@ -8,6 +8,7 @@ class AppImages {
   static const String onboardingDoodle3 = '${root}onboarding_doodle_3.png';
   static const String onboardingDoodle4 = '${root}onboarding_doodle_4.png';
   static const String onboardingDoodle5 = '${root}onboarding_doodle_5.png';
+  static const String Profile ='${root}person.png';
 
   //Icons
   static const String rootIcon = 'assets/icons/';

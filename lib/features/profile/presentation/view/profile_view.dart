@@ -139,7 +139,7 @@ class _ProfileViewState extends State<ProfileView> {
             child: ClipOval(
               child: Container(
                 color: AppColors.lightGrey,
-                child: const AppImage('${AppImages.root}profile.png'),
+                child: const AppImage('${AppImages.root}person.png'),
               ),
             ),
           ),
@@ -147,7 +147,7 @@ class _ProfileViewState extends State<ProfileView> {
             right: 2.w,
             bottom: 2.h,
             child: CircleAvatar(
-              radius: 11.r,
+              radius: 15.r,
               backgroundColor: AppColors.primary,
               child: Icon(Icons.check, size: 13.r, color: AppColors.white),
             ),

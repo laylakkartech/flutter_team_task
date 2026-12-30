@@ -1,8 +1,11 @@
+import 'package:byte_boutique/core/services/api_service.dart';
 import 'package:byte_boutique/core/utils/app_colors.dart';
 import 'package:byte_boutique/core/utils/app_size.dart';
 import 'package:byte_boutique/core/utils/text_styles.dart';
 import 'package:byte_boutique/core/widgets/app_empty_state.dart';
 import 'package:byte_boutique/features/notifications/presentation/widgets/notification_item.dart';
+import 'package:byte_boutique/features/products/data/repo/products_repo.dart';
+import 'package:byte_boutique/features/products/data/repo/products_repo_impl.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -14,13 +17,14 @@ class NotificationsScreen extends StatefulWidget {
 }
 
 class _NotificationsScreenState extends State<NotificationsScreen> {
+  late final ProductsRepo _productsRepo;
+
   final List<Map<String, String>> recentNotifications = [
     {
       'title': 'Thanks you for purchasing',
       'subtitle': 'Your order will be shipped in 2-4 days',
       'timeAgo': '7 min ago',
-      'image':
-          'https://fakestoreapi.com',
+      'image': 'https://fakestoreapi.com',
     },
     {
       'title': 'We Have New Products With Offers',
@@ -36,17 +40,37 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       'title': 'We Have New Products With Offers',
       'subtitle': '\$364.95  \$260.00',
       'timeAgo': '40 min ago',
-      'image':
-          'https://fakestoreapi.com',
+      'image': 'https://fakestoreapi.com',
     },
     {
       'title': 'We Have New Products With Offers',
       'subtitle': '\$364.95  \$260.00',
       'timeAgo': '40 min ago',
-      'image':
-          'https://fakestoreapi.com',
+      'image': 'https://fakestoreapi.com',
     },
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    _productsRepo = ProductsRepoImpl(apiService: ApiService());
+    _loadProductImages();
+  }
+
+  Future<void> _loadProductImages() async {
+    try {
+      final products = await _productsRepo.getProducts();
+      if (!mounted || products.length < 4) return;
+      setState(() {
+        recentNotifications[0]['image'] = products[0].image;
+        recentNotifications[1]['image'] = products[1].image;
+        yesterdayNotifications[0]['image'] = products[2].image;
+        yesterdayNotifications[1]['image'] = products[3].image;
+      });
+    } catch (_) {
+      // تبقى الروابط الاحتياطية في حال تعذر الاتصال
+    }
+  }
 
   void _clearAllNotifications() {
     setState(() {
@@ -58,9 +82,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   @override
   Widget build(BuildContext context) {
     final bool isEmpty =
-        recentNotifications.isEmpty && yesterdayNotifications.isEmpty;
-
-    return Scaffold(
+        recentNotifications.isEmpty && yesterdayNotifications.isEmpty;return Scaffold(
       backgroundColor: AppColors.lightBackground,
       appBar: AppBar(
         backgroundColor: AppColors.lightBackground,
@@ -93,8 +115,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         ),
         actions: [
           Padding(
-            padding: EdgeInsets.only(right: 16.w),
-            child: CircleAvatar(
+            padding: EdgeInsets.only(right: 16.w),child: CircleAvatar(
               backgroundColor: AppColors.white,
               child: IconButton(
                 icon: Icon(
@@ -121,7 +142,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (recentNotifications.isNotEmpty) ...[Text(
+                  if (recentNotifications.isNotEmpty) ...[
+                    Text(
                       'Recent',
                       style: TextStyles.semiBold16.copyWith(
                         color: AppColors.darkGrey,

@@ -13,10 +13,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:byte_boutique/core/utils/app_images.dart';
 
-class HomeView extends StatefulWidget {
-  final ProductsRepo productsRepo;
 
-  const HomeView({super.key, required this.productsRepo});
+
+class HomeView extends StatefulWidget {
+  final ProductsRepo productsRepo; 
+  final VoidCallback? onMenuTap; 
+
+  const HomeView({
+    super.key,
+    required this.productsRepo,
+    this.onMenuTap,
+  });
 
   @override
   State<HomeView> createState() => _HomeViewState();
@@ -80,7 +87,7 @@ class _HomeViewState extends State<HomeView> {
             children: [
         IconButton(
           icon: const AppIcon(AppImages.menuIcon),
-          onPressed: () {},
+          onPressed: widget.onMenuTap,
         ),
         Stack(
           clipBehavior: Clip.none,

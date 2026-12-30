@@ -44,7 +44,7 @@ class AppRoutes {
       Routes.register: (context) => const RegisterScreen(),
 
       // Main
-      Routes.home: (context) => MainLayout(productsRepo: productsRepo),
+      Routes.home: (context) => const MainLayout(),
       // Store
       Routes.productDetails: (context) => const ProductDetailsView(),
     };
