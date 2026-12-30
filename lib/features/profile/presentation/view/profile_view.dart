@@ -73,7 +73,7 @@ class _ProfileViewState extends State<ProfileView> {
       child: Row(
         children: [
           CircleButton(
-            icon: Icons.chevron_left,
+            icon: AppImages.arrowBackIosIcon,
             onTap: () => Navigator.pop(context),
           ),
           Expanded(

@@ -1,5 +1,6 @@
 
 import 'package:byte_boutique/core/utils/app_colors.dart';
+import 'package:byte_boutique/core/utils/app_images.dart';
 import 'package:byte_boutique/core/utils/app_size.dart';
 import 'package:byte_boutique/core/utils/text_styles.dart';
 import 'package:byte_boutique/core/widgets/app_text_form_field.dart';
@@ -74,7 +75,7 @@ class _SearchViewState extends State<SearchView> {
             child: Row(
               children: [
                 CircleButton(
-                  icon: Icons.chevron_left,
+                  icon: AppImages.arrowBackIosIcon,
                   onTap: () => Navigator.pop(context),
                 ),
                 Expanded(
