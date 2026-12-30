@@ -1,8 +1,8 @@
 import 'package:byte_boutique/core/routes/routes.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import 'package:byte_boutique/core/helper_function/validators.dart';
 import 'package:byte_boutique/core/utils/app_colors.dart';
 import 'package:byte_boutique/core/utils/app_images.dart';
 import 'package:byte_boutique/core/utils/app_size.dart';
@@ -39,6 +39,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
     super.dispose();
   }
 
+  void _handleSignUp() {
+    if (!_formKey.currentState!.validate()) return;
+
+    //No Registration API
+    Navigator.pushNamedAndRemoveUntil(context, Routes.home, (route) => false);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -48,7 +55,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SizedBox(height: 66),
+            const SizedBox(height: 66),
 
             Align(
               alignment: Alignment.centerLeft,
@@ -61,7 +68,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               ),
             ),
 
-            SizedBox(height: 11),
+            const SizedBox(height: 11),
 
             const AuthHeader(
               title: 'Register Account',
@@ -75,7 +82,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      SizedBox(height: 30),
+                      const SizedBox(height: 30),
 
                       AppTextFormField(
                         label: 'Your Name',
@@ -86,21 +93,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         ),
                         controller: _nameController,
                         textInputAction: TextInputAction.next,
-                        validator: (value) {
-                          if (value == null || value.trim().isEmpty) {
-                            return 'Please enter your name';
-                          }
-
-                          return null;
-                        },
+                        validator: Validators.validateName,
                       ),
 
-                      SizedBox(height: 12),
+                      const SizedBox(height: 12),
 
                       AppTextFormField(
                         label: 'Email Address',
                         hintText: 'xyz@gmail.com',
-
                         hintStyle: TextStyles.medium14Grey.copyWith(
                           color: AppColors.blueGrey.withValues(alpha: 0.6),
                           height: 16 / 14,
@@ -108,24 +108,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         controller: _emailController,
                         keyboardType: TextInputType.emailAddress,
                         textInputAction: TextInputAction.next,
-                        validator: (value) {
-                          if (value == null || value.trim().isEmpty) {
-                            return 'Please enter your email';
-                          }
-                          final emailRegex = RegExp(
-                            r'^[^@\s]+@[^@\s]+\.[^@\s]+$',
-                          );
-
-                          if (!emailRegex.hasMatch(value.trim())) {
-                            return 'Please enter a valid email';
-                          }
-
-                          return null;
-                        },
+                        validator: Validators.validateEmail,
                       ),
 
-                      SizedBox(height: 30),
-
+                      const SizedBox(height: 30),
                       AppTextFormField(
                         label: 'Password',
                         hintText: '••••••••',
@@ -150,32 +136,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 )
                               : Icon(
                                   Icons.visibility,
-
                                   color: AppColors.blueGrey,
                                 ),
                         ),
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Please enter your password';
-                          }
-
-                          if (value.length < 8) {
-                            return 'Password must be at least 8 characters';
-                          }
-
-                          return null;
-                        },
+                        validator: Validators.validateRegisterPassword,
                       ),
 
-                      SizedBox(height: 40),
+                      const SizedBox(height: 40),
 
                       AppButton(
                         text: 'Sign Up',
-                        onPressed: () {
-                          if (_formKey.currentState!.validate()) {
-                            // Register logic
-                          }
-                        },
+                        onPressed: _handleSignUp,
                         backgroundColor: AppColors.primary,
                         textStyle: TextStyles.semiBold14.copyWith(
                           color: AppColors.white,
@@ -208,7 +179,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               },
             ),
 
-            SizedBox(height: 47),
+            const SizedBox(height: 47),
           ],
         ),
       ),
