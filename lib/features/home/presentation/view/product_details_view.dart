@@ -172,7 +172,9 @@ class _ProductDetailsViewState extends State<ProductDetailsView> {
       child: Row(
         children: [
           CircleButton(
-            icon: AppImages.heartIcon,
+               icon: _isFavorite
+                ? AppImages.heartFilledIcon
+                : AppImages.heartIcon,
             iconColor: _isFavorite ? AppColors.red : AppColors.darkGrey,
             size: 52,
             onTap: () => setState(() => _isFavorite = !_isFavorite),

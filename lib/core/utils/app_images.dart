@@ -14,7 +14,7 @@ class AppImages {
   static const String googleIcon = '$rootIcon/google_icon.svg';
   static const String arrowBackIosIcon = '$rootIcon/arrow_back_ ios_icon.svg';
   static const String eyeOffIcon = '$rootIcon/eye_off_icon.svg';
-    static const String menuIcon = '${rootIcon}menu_icon.svg';
+  static const String menuIcon = '${rootIcon}menu_icon.svg';
   static const String exploreLines = '${rootIcon}explore_lines.svg';
   static const String bagIcon = '${rootIcon}bag_icon.svg';
   static const String searchIcon = '${rootIcon}search_icon.svg';
@@ -23,4 +23,5 @@ class AppImages {
   static const String homeIcon = '${rootIcon}home_icon.svg';
   static const String notificationsIcon = '${rootIcon}notifications_icon.svg';
   static const String profileIcon = '${rootIcon}profile_icon.svg';
+  static const String heartFilledIcon = '${rootIcon}heart_filled_icon.svg';
 }

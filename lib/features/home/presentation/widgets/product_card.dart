@@ -1,4 +1,5 @@
 import 'package:byte_boutique/core/utils/app_colors.dart';
+import 'package:byte_boutique/core/utils/app_images.dart';
 import 'package:byte_boutique/core/utils/app_size.dart';
 import 'package:byte_boutique/core/utils/text_styles.dart';
 import 'package:byte_boutique/core/widgets/common_widgets.dart';
@@ -49,9 +50,11 @@ class ProductCard extends StatelessWidget {
                     left: 4.w,
                     child: IconButton(
                       onPressed: onFavorite,
-                      icon: Icon(
-                        isFavorite ? Icons.favorite : Icons.favorite_border,
-                        size: 16.r,
+                        icon: AppIcon(
+                             isFavorite
+                            ? AppImages.heartFilledIcon
+                            : AppImages.heartIcon,
+                        size: 16,
                         color: isFavorite ? AppColors.red : AppColors.darkGrey,
                       ),
                     ),

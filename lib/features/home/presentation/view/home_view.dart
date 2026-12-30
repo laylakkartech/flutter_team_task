@@ -29,7 +29,7 @@ class _HomeViewState extends State<HomeView> {
     'child': 'kids',
   };
   String? _category;
-  final Set<int> _favorites = {2};
+  final Set<int> _favorites = {};
   late Future<List<ProductModel>> _productsFuture;
 
   @override
@@ -125,7 +125,8 @@ class _HomeViewState extends State<HomeView> {
         ),
         SizedBox(width: 14.w),
         CircleButton(
-          icon: AppImages.filterIcon,          size: 52,
+          icon: AppImages.filterIcon,         
+          size: 52,
           color: AppColors.primary,
           iconColor: AppColors.white,
           onTap: () {},
