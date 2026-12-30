@@ -1,3 +1,5 @@
+import 'package:byte_boutique/core/layout/main_layout.dart';
+import 'package:byte_boutique/features/store/presentation/product_details_view.dart';
 import 'package:byte_boutique/features/onboarding/presentation/view/onboarding_second_screen.dart';
 import 'package:byte_boutique/features/onboarding/presentation/view/onboarding_third_screen.dart';
 import 'package:byte_boutique/features/onboarding/presentation/view/welcome_screen.dart';
@@ -24,10 +26,10 @@ class AppRoutes {
     // Routes.recoveryPassword: (context) => const RecoveryPasswordView(),
 
     // Main
-    // Routes.home: (context) => const HomeView(),
+    Routes.home: (context) => const MainLayout(),
 
     // Store
-    // Routes.productDetails: (context) => const ProductDetailsView(),
+    Routes.productDetails: (context) => const ProductDetailsView(),
     // Routes.search: (context) => const SearchView(),
     // Routes.favourite: (context) => const FavouriteView(),
     // Routes.cart: (context) => const CartView(),
