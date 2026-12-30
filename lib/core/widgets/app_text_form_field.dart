@@ -13,6 +13,7 @@ class AppTextFormField extends StatelessWidget {
     this.hintStyle,
     this.keyboardType,
     this.obscureText = false,
+    this.prefixIcon, // أيقونة اختيارية قبل النص (مثل أيقونة البحث في SearchView)
     this.suffixIcon,
     this.validator,
     this.onChanged,
@@ -30,6 +31,7 @@ class AppTextFormField extends StatelessWidget {
 
   final TextInputType? keyboardType;
   final bool obscureText;
+  final Widget? prefixIcon;
   final Widget? suffixIcon;
 
   final FormFieldValidator<String>? validator;
@@ -48,9 +50,7 @@ class AppTextFormField extends StatelessWidget {
           label,
           style: labelStyle ?? TextStyles.medium16.copyWith(height: 1.25),
         ),
-
-        SizedBox(height: 12),
-
+        SizedBox(height: 12.h),
         TextFormField(
           controller: controller,
           focusNode: focusNode,
@@ -68,16 +68,13 @@ class AppTextFormField extends StatelessWidget {
             filled: true,
             fillColor: AppColors.lightBackground,
             isDense: true,
-
             constraints: BoxConstraints(minHeight: 48.h),
-
             contentPadding: EdgeInsets.symmetric(
               horizontal: 14.w,
               vertical: 12.h,
             ),
-
+            prefixIcon: prefixIcon, // تمرير الأيقونة لـ InputDecoration
             suffixIcon: suffixIcon,
-
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(14),
               borderSide: BorderSide.none,
