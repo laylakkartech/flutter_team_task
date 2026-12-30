@@ -58,7 +58,7 @@ class AppImage extends StatelessWidget {
     return Image.asset(
       path,
       fit: BoxFit.contain,
-      errorBuilder: (_, _, _) => const Center(
+      errorBuilder: (context, error, _) => const Center(
         child: Icon(Icons.image_outlined, color: AppColors.blueGrey),
       ),
     );
