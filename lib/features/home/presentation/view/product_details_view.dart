@@ -127,8 +127,8 @@ class _ProductDetailsViewState extends State<ProductDetailsView> {
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: _thumbnailCount,
-        separatorBuilder: (_, _) => SizedBox(width: AppSize.gap.w),
-        itemBuilder: (_, _) => Container(
+        separatorBuilder: (__,_) => SizedBox(width: AppSize.gap.w),
+        itemBuilder: (__, _) => Container(
           width: 56.w,
           padding: EdgeInsets.all(8.r),
           decoration: BoxDecoration(

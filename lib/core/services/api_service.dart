@@ -60,6 +60,39 @@ class ApiService {
       throw ErrorHandler.handle(error);
     }
   }
+  Future<dynamic> put({
+    required String baseUrl,
+    required String endpoint,
+    Map<String, dynamic>? body,
+    Map<String, String>? queryParameters,
+    Map<String, String>? headers,
+  }) async {
+    try {
+      final uri = _buildUri(baseUrl, endpoint, queryParameters);
+
+      final request = http.Request('PUT', uri);
+
+      request.headers.addAll({
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+        ...?headers,
+      });
+
+      if (body != null) {
+        request.body = jsonEncode(body);
+      }
+
+      final streamedResponse = await _client.send(request).timeout(timeout);
+
+      final response = await http.Response.fromStream(
+        streamedResponse,
+      ).timeout(timeout);
+
+      return _handleResponse(response);
+    } catch (error) {
+      throw ErrorHandler.handle(error);
+    }
+  }
 
   Future<dynamic> _request({
     required String method,

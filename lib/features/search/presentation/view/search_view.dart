@@ -73,10 +73,10 @@ class _SearchViewState extends State<SearchView> {
             width: 201.w, 
             child: Row(
               children: [
-                CircleButton(
-                  icon: Icons.chevron_left,
-                  onTap: () => Navigator.pop(context),
-                ),
+                IconButton( 
+                     icon: const Icon(Icons.chevron_left), 
+                   onPressed: () => Navigator.pop(context),
+                    ),
                 Expanded(
                   child: Center(
                     child: Text('Search', style: TextStyles.semiBold18),

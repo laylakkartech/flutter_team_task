@@ -55,7 +55,7 @@ class AppImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget error(BuildContext _, Object _, StackTrace? _) =>
+    Widget error(BuildContext , Object , StackTrace ) =>
         const Icon(Icons.image_not_supported_outlined);
 
     if (path.startsWith('http')) {
@@ -63,7 +63,7 @@ class AppImage extends StatelessWidget {
         path,
         fit: BoxFit.contain,
         errorBuilder: error,
-        webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
+       // webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
       );
     }
     return Image.asset(path, fit: BoxFit.contain, errorBuilder: error);

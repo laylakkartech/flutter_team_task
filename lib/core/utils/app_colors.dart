@@ -37,6 +37,6 @@ class AppColors {
 
   // Status Colors
 
-  static const Color error = Color(0xFFE53935);
+  
 
 }

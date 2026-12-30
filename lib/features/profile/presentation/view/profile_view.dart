@@ -1,5 +1,6 @@
-
 import 'package:byte_boutique/core/routes/routes.dart';
+import 'package:byte_boutique/core/services/api_link.dart';
+import 'package:byte_boutique/core/services/api_service.dart';
 import 'package:byte_boutique/core/utils/app_colors.dart';
 import 'package:byte_boutique/core/utils/app_images.dart';
 import 'package:byte_boutique/core/utils/app_size.dart';
@@ -8,9 +9,9 @@ import 'package:byte_boutique/core/widgets/app_button.dart';
 import 'package:byte_boutique/core/widgets/app_text_form_field.dart';
 import 'package:byte_boutique/core/widgets/common_widgets.dart';
 import 'package:byte_boutique/core/widgets/recovery_password_button.dart';
+import 'package:byte_boutique/features/profile/data/models/user_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 
 class ProfileView extends StatefulWidget {
   const ProfileView({super.key});
@@ -20,7 +21,6 @@ class ProfileView extends StatefulWidget {
 }
 
 class _ProfileViewState extends State<ProfileView> {
-
   final TextEditingController _nameController = TextEditingController(
     text: 'Programmer X',
   );
@@ -31,8 +31,16 @@ class _ProfileViewState extends State<ProfileView> {
     text: '12345678',
   );
 
-
   bool _obscurePassword = true;
+  bool _isLoading = false;
+  bool _isSaving = false;
+  UserModel? _currentUser;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadProfile();
+  }
 
   @override
   void dispose() {
@@ -40,6 +48,39 @@ class _ProfileViewState extends State<ProfileView> {
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
+  }
+
+  Future<void> _loadProfile() async {
+    setState(() => _isLoading = true);
+    try {
+      final response = await ApiService().get(
+        baseUrl: ApiLink.fakeStoreBaseUrl,
+        endpoint: '${ApiLink.users}/1',
+      );
+
+      final Map<String, dynamic> data = response is Map<String, dynamic>
+          ? response
+          : Map<String, dynamic>.from((response as dynamic).data as Map);
+
+      final user = UserModel.fromJson(data);
+      if (!mounted) return;
+
+      setState(() {
+        _currentUser = user;
+        _nameController.text =
+            '${user.name.firstName} ${user.name.lastName}'.trim();
+        _emailController.text = user.email;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('تعذر تحميل بيانات البروفايل')),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _isLoading = false);
+      }
+    }
   }
 
   @override
@@ -54,11 +95,15 @@ class _ProfileViewState extends State<ProfileView> {
           ),
           child: Column(
             children: [
-              _buildHeader(context), 
+              _buildHeader(context),
               SizedBox(height: 24.h),
-              _buildAvatar(), 
+              _buildAvatar(),
               SizedBox(height: 28.h),
-              _buildForm(context), 
+              if (_isLoading) ...[
+                const LinearProgressIndicator(),
+                SizedBox(height: 16.h),
+              ],
+              _buildForm(context),
             ],
           ),
         ),
@@ -66,28 +111,25 @@ class _ProfileViewState extends State<ProfileView> {
     );
   }
 
-  
   Widget _buildHeader(BuildContext context) {
     return SizedBox(
-      height: 44.h, 
+      height: 44.h,
       child: Row(
         children: [
-          CircleButton(
-            icon: Icons.chevron_left,
-            onTap: () => Navigator.pop(context),
+          IconButton(
+            icon: const Icon(Icons.chevron_left),
+            onPressed: () => Navigator.pop(context),
           ),
           Expanded(
             child: Center(
               child: Text('Profile', style: TextStyles.semiBold18),
             ),
           ),
-          SizedBox(width: 44.w), 
+          SizedBox(width: 44.w),
         ],
       ),
     );
-  }
-
-  Widget _buildAvatar() {
+  }Widget _buildAvatar() {
     return SizedBox(
       width: 96.w,
       height: 96.h,
@@ -117,7 +159,8 @@ class _ProfileViewState extends State<ProfileView> {
 
   Widget _buildForm(BuildContext context) {
     return Column(
-      children: [AppTextFormField(
+      children: [
+        AppTextFormField(
           label: 'Your Name',
           hintText: 'Enter your name',
           controller: _nameController,
@@ -159,7 +202,9 @@ class _ProfileViewState extends State<ProfileView> {
           text: 'Save Now',
           backgroundColor: AppColors.primary,
           textStyle: TextStyles.medium14.copyWith(color: AppColors.white),
-          onPressed: _onSave,
+          onPressed: () {
+            if (!_isSaving) _onSave();
+          },
         ),
       ],
     );
@@ -169,9 +214,43 @@ class _ProfileViewState extends State<ProfileView> {
     setState(() => _obscurePassword = !_obscurePassword);
   }
 
-  void _onSave() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Profile updated')),
-    );
+  Future<void> _onSave() async {
+    if (_isSaving) return;
+    setState(() => _isSaving = true);
+
+    try {
+      final parts = _nameController.text.trim().split(RegExp(r'\s+'));
+      final firstName = parts.isNotEmpty ? parts.first : '';
+      final lastName = parts.length > 1 ? parts.sublist(1).join(' ') : '';
+
+      final payload = <String, dynamic>{
+        ...?_currentUser?.toJson(),
+        'email': _emailController.text.trim(),
+        'name': {
+          'firstname': firstName,
+          'lastname': lastName,
+        },
+      };
+
+      await ApiService().put(
+        baseUrl: ApiLink.fakeStoreBaseUrl,
+        endpoint: '${ApiLink.users}/${_currentUser?.id ?? 1}',
+        body: payload,
+      );
+
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Profile updated')),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('فشل تحديث البروفايل')),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _isSaving = false);
+      }
+    }
   }
 }

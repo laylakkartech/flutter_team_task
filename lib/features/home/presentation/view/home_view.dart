@@ -144,7 +144,7 @@ class _HomeViewState extends State<HomeView> {
         scrollDirection: Axis.horizontal,
         clipBehavior: Clip.none,
         itemCount: names.length,
-        separatorBuilder: (_, _) => SizedBox(width: AppSize.gap.w),
+        separatorBuilder: (_, __) => SizedBox(width: AppSize.gap.w),
         itemBuilder: (_, index) {
           final name = names[index];
           final selected = name == _category;

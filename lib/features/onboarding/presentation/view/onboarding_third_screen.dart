@@ -27,12 +27,12 @@ class OnboardingThirdScreen extends StatelessWidget {
 
       if (!context.mounted) return;
 
-      if (!isSaved) {
+      if (!isSaved) { // عرض الخطأ فقط إذا فشل حفظ حالة الـ onboarding
         AppSnackBar.showError(
           context: context,
           message: 'Could not save your progress. Please try again.',
         );
-        return;
+        return; // إيقاف الانتقال لأن الحفظ لم ينجح
       }
 
       if (onNext != null) {

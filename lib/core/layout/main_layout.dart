@@ -1,12 +1,15 @@
 import 'package:byte_boutique/core/widgets/bottom_nav_bar.dart';
+import 'package:byte_boutique/features/cart/presentation/view/cart_screen.dart';
+import 'package:byte_boutique/features/favourite/presentation/view/favourite_screen.dart';
 import 'package:byte_boutique/features/home/presentation/view/home_view.dart';
-import 'package:byte_boutique/features/products/data/repo/products_repo.dart';
+import 'package:byte_boutique/features/notifications/presentation/view/notifications_screen.dart';
+import 'package:byte_boutique/features/profile/presentation/view/profile_view.dart';
+//
+//import 'package:byte_boutique/features/store/presentation/home_view.dart';
 import 'package:flutter/material.dart';
 
 class MainLayout extends StatefulWidget {
-  final ProductsRepo productsRepo;
-
-  const MainLayout({super.key, required this.productsRepo});
+  const MainLayout({super.key});
 
   @override
   State<MainLayout> createState() => _MainLayoutState();
@@ -15,21 +18,20 @@ class MainLayout extends StatefulWidget {
 class _MainLayoutState extends State<MainLayout> {
   int _index = 0;
 
+  static const List<Widget> _pages = [
+    HomeView(productsRepo:productsRepo),
+    FavouriteScreen(),
+    CartScreen(),
+    NotificationsScreen(),
+    ProfileView(),
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
         bottom: false,
-        child: IndexedStack(
-          index: _index,
-          children: [
-            HomeView(productsRepo: widget.productsRepo),
-            const Center(child: Text('Favourite')),
-            const Center(child: Text('My Cart')),
-            const Center(child: Text('Notifications')),
-            const Center(child: Text('Profile')),
-          ],
-        ),
+        child: IndexedStack(index: _index, children: _pages),
       ),
       bottomNavigationBar: BottomNavBar(
         currentIndex: _index,

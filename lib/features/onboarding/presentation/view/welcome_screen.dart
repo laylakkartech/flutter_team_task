@@ -105,6 +105,7 @@ class WelcomeScreen extends StatelessWidget {
       onPressed:
           onGetStarted ??
           () {
+            debugPrint("gettttttttttttt");
             Navigator.pushReplacementNamed(context, Routes.onboardingSecond);
           },
     );
