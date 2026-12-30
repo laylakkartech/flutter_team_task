@@ -8,6 +8,8 @@ import 'package:byte_boutique/features/auth/data/repo/auth_repo_impl.dart';
 import 'package:byte_boutique/features/auth/presentation/view/register_screen.dart';
 import 'package:byte_boutique/features/auth/presentation/view/sign_in_screen.dart';
 
+import 'package:byte_boutique/core/layout/main_layout.dart';
+import 'package:byte_boutique/features/store/presentation/product_details_view.dart';
 import 'package:byte_boutique/features/onboarding/presentation/view/onboarding_second_screen.dart';
 import 'package:byte_boutique/features/onboarding/presentation/view/onboarding_third_screen.dart';
 import 'package:byte_boutique/features/onboarding/presentation/view/welcome_screen.dart';
