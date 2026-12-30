@@ -1,6 +1,7 @@
 import 'package:byte_boutique/core/utils/app_colors.dart';
 import 'package:byte_boutique/core/utils/app_size.dart';
 import 'package:byte_boutique/core/utils/text_styles.dart';
+import 'package:byte_boutique/core/widgets/app_empty_state.dart';
 import 'package:byte_boutique/features/notifications/presentation/widgets/notification_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -13,36 +14,37 @@ class NotificationsScreen extends StatefulWidget {
 }
 
 class _NotificationsScreenState extends State<NotificationsScreen> {
-  List<Map<String, String>> recentNotifications = [
+  final List<Map<String, String>> recentNotifications = [
     {
-      'title': 'Thanks you for\npurchasing',
-      'subtitle': 'Your order will be shipped\nin 2-4 days',
+      'title': 'Thanks you for purchasing',
+      'subtitle': 'Your order will be shipped in 2-4 days',
       'timeAgo': '7 min ago',
-      'imageUrl': 'https://pngimg.com',
+      'image':
+          'https://fakestoreapi.com',
     },
     {
-      'title': 'We Have New\nProducts With Offers',
-      'oldPrice': '\$364.95',
-      'newPrice': '\$260.00',
+      'title': 'We Have New Products With Offers',
+      'subtitle': '\$364.95  \$260.00',
       'timeAgo': '40 min ago',
-      'imageUrl': 'https://pngimg.com',
+      'image':
+          'https://fakestoreapi.com',
     },
   ];
 
-  List<Map<String, String>> yesterdayNotifications = [
+  final List<Map<String, String>> yesterdayNotifications = [
     {
-      'title': 'We Have New\nProducts With Offers',
-      'oldPrice': '\$364.95',
-      'newPrice': '\$260.00',
+      'title': 'We Have New Products With Offers',
+      'subtitle': '\$364.95  \$260.00',
       'timeAgo': '40 min ago',
-      'imageUrl': 'https://pngimg.com',
+      'image':
+          'https://fakestoreapi.com',
     },
     {
-      'title': 'We Have New\nProducts With Offers',
-      'oldPrice': '\$364.95',
-      'newPrice': '\$260.00',
+      'title': 'We Have New Products With Offers',
+      'subtitle': '\$364.95  \$260.00',
       'timeAgo': '40 min ago',
-      'imageUrl': 'https://pngimg.com',
+      'image':
+          'https://fakestoreapi.com',
     },
   ];
 
@@ -107,14 +109,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         ],
       ),
       body: isEmpty
-          ? Center(
-              child: Text(
-                'No Notifications Yet',
-                style: TextStyles.medium16.copyWith(
-                  color: AppColors.blueGrey,
-                  fontSize: 16.sp,
-                ),
-              ),
+          ? const AppEmptyState(
+              message: 'No Notifications Yet',
+              icon: Icons.notifications_off_outlined,
             )
           : SingleChildScrollView(
               padding: EdgeInsets.symmetric(
@@ -123,23 +120,21 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: [if (recentNotifications.isNotEmpty) ...[
-                    Text(
+                children: [
+                  if (recentNotifications.isNotEmpty) ...[Text(
                       'Recent',
-                      style: TextStyles.semiBold18.copyWith(
+                      style: TextStyles.semiBold16.copyWith(
                         color: AppColors.darkGrey,
-                        fontSize: 18.sp,
+                        fontSize: 16.sp,
                       ),
                     ),
-                    SizedBox(height: 14.h),
+                    SizedBox(height: 12.h),
                     ...recentNotifications.map(
                       (item) => NotificationItem(
                         title: item['title']!,
-                        subtitle: item['subtitle'],
-                        oldPrice: item['oldPrice'],
-                        newPrice: item['newPrice'],
+                        subtitle: item['subtitle']!,
                         timeAgo: item['timeAgo']!,
-                        imageUrl: item['imageUrl']!,
+                        imageUrl: item['image']!,
                       ),
                     ),
                     SizedBox(height: 16.h),
@@ -147,20 +142,18 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   if (yesterdayNotifications.isNotEmpty) ...[
                     Text(
                       'Yesterday',
-                      style: TextStyles.semiBold18.copyWith(
+                      style: TextStyles.semiBold16.copyWith(
                         color: AppColors.darkGrey,
-                        fontSize: 18.sp,
+                        fontSize: 16.sp,
                       ),
                     ),
-                    SizedBox(height: 14.h),
+                    SizedBox(height: 12.h),
                     ...yesterdayNotifications.map(
                       (item) => NotificationItem(
                         title: item['title']!,
-                        subtitle: item['subtitle'],
-                        oldPrice: item['oldPrice'],
-                        newPrice: item['newPrice'],
+                        subtitle: item['subtitle']!,
                         timeAgo: item['timeAgo']!,
-                        imageUrl: item['imageUrl']!,
+                        imageUrl: item['image']!,
                       ),
                     ),
                   ],
