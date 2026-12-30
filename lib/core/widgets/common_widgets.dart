@@ -1,9 +1,11 @@
 import 'package:byte_boutique/core/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:byte_boutique/core/widgets/app_icon_container.dart';
 
 class CircleButton extends StatelessWidget {
-  final IconData icon;
+  final String icon;
   final VoidCallback onTap;
   final Color color;
   final Color iconColor;
@@ -27,14 +29,12 @@ class CircleButton extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          Material(
-            color: color,
-            shape: const CircleBorder(),
-            child: IconButton(
-              padding: EdgeInsets.zero,
-              icon: Icon(icon, size: 22.r, color: iconColor),
-              onPressed: onTap,
-            ),
+                 AppIconContainer(
+            backgroundColor: color,
+            size: size,
+            padding: 0,
+            onTap: onTap,
+            icon: AppIcon(icon, size: 22, color: iconColor),
           ),
                    if (showDot)
             Positioned(
@@ -55,12 +55,37 @@ class AppImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Image.asset(
+    Widget error(BuildContext _, Object _, StackTrace? _) =>
+        const Icon(Icons.image_not_supported_outlined);
+
+    if (path.startsWith('http')) {
+      return Image.network(
+        path,
+        fit: BoxFit.contain,
+        errorBuilder: error,
+        webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
+      );
+    }
+    return Image.asset(path, fit: BoxFit.contain, errorBuilder: error);
+  }
+  
+}
+class AppIcon extends StatelessWidget {
+  final String path;
+  final double size;
+  final Color? color;
+
+  const AppIcon(this.path, {super.key, this.size = 24, this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return SvgPicture.asset(
       path,
-      fit: BoxFit.contain,
-      errorBuilder: (context, error, _) => const Center(
-        child: Icon(Icons.image_outlined, color: AppColors.blueGrey),
-      ),
+      width: size.r,
+      height: size.r,
+      colorFilter: color == null
+          ? null
+          : ColorFilter.mode(color!, BlendMode.srcIn),
     );
   }
 }

@@ -1,18 +1,18 @@
-import 'package:flutter/material.dart';
+import 'package:byte_boutique/core/utils/app_images.dart';
 
 class NavItem {
-  final IconData icon;
+  final String icon;
   final String label;
 
   const NavItem(this.icon, this.label);
 }
 
 const List<NavItem> navItems = [
-  NavItem(Icons.home_outlined, 'Home'),
-  NavItem(Icons.favorite_border, 'Favourite'),
-  NavItem(Icons.shopping_bag_outlined, 'My Cart'),
-  NavItem(Icons.notifications_none, 'Notifications'),
-  NavItem(Icons.person_outline, 'Profile'),
+  NavItem(AppImages.homeIcon, 'Home'),
+  NavItem(AppImages.heartIcon, 'Favourite'),
+  NavItem(AppImages.bagIcon, 'My Cart'),
+  NavItem(AppImages.notificationsIcon, 'Notifications'),
+  NavItem(AppImages.profileIcon, 'Profile'),
 ];
 
 const int cartIndex = 2;

@@ -1,4 +1,5 @@
 import 'package:byte_boutique/core/utils/app_colors.dart';
+import 'package:byte_boutique/core/widgets/common_widgets.dart';
 import 'package:byte_boutique/core/widgets/nav_items.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -48,7 +49,10 @@ class BottomNavBar extends StatelessWidget {
                   backgroundColor: AppColors.primary,
                   foregroundColor: AppColors.white,
                   onPressed: () => onTap(cartIndex),
-                  child: Icon(navItems[cartIndex].icon, size: 24.r),
+                  child: AppIcon(
+                    navItems[cartIndex].icon,
+                    color: AppColors.white,
+                  ),
                 ),
               ),
             ),
@@ -64,9 +68,8 @@ class BottomNavBar extends StatelessWidget {
       child: IconButton(
         tooltip: item.label,
         onPressed: () => onTap(index),
-        icon: Icon(
+        icon: AppIcon(
           item.icon,
-          size: 24.r,
           color:
               index == currentIndex ? AppColors.primary : AppColors.blueGrey,
         ),

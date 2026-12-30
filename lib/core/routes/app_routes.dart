@@ -1,3 +1,6 @@
+import 'package:byte_boutique/core/layout/main_layout.dart';
+import 'package:byte_boutique/features/home/presentation/view/product_details_view.dart';
+import 'package:byte_boutique/features/products/data/repo/products_repo_impl.dart';
 //import 'package:byte_boutique/features/home/presentation/view/home_screen.dart';
 import 'package:flutter/material.dart';
 
@@ -8,8 +11,6 @@ import 'package:byte_boutique/features/auth/data/repo/auth_repo_impl.dart';
 import 'package:byte_boutique/features/auth/presentation/view/register_screen.dart';
 import 'package:byte_boutique/features/auth/presentation/view/sign_in_screen.dart';
 
-import 'package:byte_boutique/core/layout/main_layout.dart';
-import 'package:byte_boutique/features/store/presentation/product_details_view.dart';
 import 'package:byte_boutique/features/onboarding/presentation/view/onboarding_second_screen.dart';
 import 'package:byte_boutique/features/onboarding/presentation/view/onboarding_third_screen.dart';
 import 'package:byte_boutique/features/onboarding/presentation/view/welcome_screen.dart';
@@ -29,6 +30,7 @@ class AppRoutes {
       apiService: apiService,
       preferencesService: preferencesService,
     );
+        final productsRepo = ProductsRepoImpl(apiService: apiService);
 
     return {
       // Onboarding
@@ -42,7 +44,9 @@ class AppRoutes {
       Routes.register: (context) => const RegisterScreen(),
 
       // Main
-      //Routes.home: (context) => const HomeScreen(),
+      Routes.home: (context) => MainLayout(productsRepo: productsRepo),
+      // Store
+      Routes.productDetails: (context) => const ProductDetailsView(),
     };
   }
 }
