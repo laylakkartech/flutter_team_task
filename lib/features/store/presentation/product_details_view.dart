@@ -134,7 +134,7 @@ class _ProductDetailsViewState extends State<ProductDetailsView> {
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: galleryImages.length,
-        separatorBuilder: (_, _) => SizedBox(width: AppSize.gap.w),
+        separatorBuilder: (__, _) => SizedBox(width: AppSize.gap.w),
         itemBuilder: (_, index) => GestureDetector(
           onTap: () => _select(index),
           child: Container(
