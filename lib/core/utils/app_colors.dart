@@ -26,8 +26,8 @@ class AppColors {
   // Additional Colors
   static const Color purple = Color(0xFF674DC5);
   static const Color navy = Color(0xFF1A2530);
-  static const Color red = Color(0xFFFF3B30);
-  static const Color blue = Color(0xFF4A6FD0);
-  static const Color navShadow = Color(0x1F83AAD1);
-  static const Color categoryShadow = Color(0x0A000000);
+
+  // Status Colors
+
+  static const Color error = Color(0xFFE53935);
 }
