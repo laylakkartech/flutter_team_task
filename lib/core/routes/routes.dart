@@ -9,7 +9,6 @@ class Routes {
   // Authentication
   static const String signIn = '/sign-in';
   static const String register = '/register';
-  static const String recoveryPassword = '/recovery-password';
 
   // Main
   static const String home = '/home';
